@@ -18,7 +18,7 @@ jobs:
           sed -i '/synthetic-package/d' l10n.yaml
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
           flutter pub get
-          flutter build apk --release --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+          flutter build apk --release --dart-define=SUPABASE_URL=https://tqpkzfpoiplxfxizejoi.supabase.co --dart-define=SUPABASE_ANON_KEY=sb_publishable_i3MoPr7fcsFXkxvXajnQqg_tJjPmbEO
       - uses: actions/upload-artifact@v4
         with:
           name: awalinu-apk
