@@ -17,3 +17,4 @@ jobs:
           mkdir -p supabase/functions/translate-
           cp awalinu/supabase/functions/translate/index.ts supabase/functions/translate-/
           supabase functions deploy translate- --project-ref tqpkzfpoiplxfxizejoi --no-verify-jwt --use-api
+--yes
