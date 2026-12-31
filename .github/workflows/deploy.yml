@@ -1,0 +1,19 @@
+name: Deploy translator
+on:
+  workflow_dispatch:
+  push:
+    paths: ['awalinu_home.zip', '.github/workflows/deploy.yml']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: {version: 3.6.0}
+      - run: |
+          unzip -o ./*.zip
+          mkdir -p supabase/functions/translate-
+          cp awalinu/supabase/functions/translate/index.ts supabase/functions/translate-/
+          supabase functions deploy translate- --project-ref tqpkzfpoiplxfxizejoi --no-verify-jwt --use-api --yes
